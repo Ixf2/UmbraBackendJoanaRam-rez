@@ -37,12 +37,6 @@ public class PersonajeController {
         );
     }
 
-    @GetMapping("/{id}")
-    public PersonajeResponse obtenerPorId(
-            @PathVariable Integer id) {
-
-        return personajeService.obtenerPublicoPorId(id);
-    }
 
     @PostMapping
     public ResponseEntity<PersonajeResponse> crearPersonaje(
@@ -86,4 +80,21 @@ public class PersonajeController {
 
         return ResponseEntity.noContent().build();
     }
+
+
+    @GetMapping("/{id}")
+    public PersonajeResponse obtenerPorId(
+            @PathVariable Integer id,
+            Authentication authentication) {
+
+        String email = authentication != null
+                ? authentication.getName()
+                : null;
+
+        return personajeService.obtenerVisiblePorId(
+                id,
+                email
+        );
+    }
+
 }

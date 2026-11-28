@@ -295,4 +295,30 @@ public class PersonajeService {
 
         personajeRepository.delete(personaje);
     }
+
+
+    @Transactional(readOnly = true)
+    public PersonajeResponse obtenerVisiblePorId(
+            Integer id,
+            String emailAutenticado) {
+
+        Personaje personaje = obtenerPorId(id);
+
+        if ("publico".equals(personaje.getVisibilidad())) {
+            return convertirDTO(personaje);
+        }
+
+        if (emailAutenticado != null &&
+                personaje.getUsuarioCreador()
+                        .getEmail()
+                        .equals(emailAutenticado)) {
+            return convertirDTO(personaje);
+        }
+
+        throw new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "Personaje no encontrado"
+        );
+    }
+
 }

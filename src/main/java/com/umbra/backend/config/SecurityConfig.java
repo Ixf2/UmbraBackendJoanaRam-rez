@@ -33,36 +33,12 @@ public class SecurityConfig {
                                 DispatcherType.ERROR
                         ).permitAll()
 
-                        // Biblioteca personal: necesita autenticación.
-                        .requestMatchers(
-                                HttpMethod.GET,
-                                "/api/personajes/mios"
-                        ).authenticated()
-
-                        // Listado y detalle público.
-                        .requestMatchers(
-                                HttpMethod.GET,
-                                "/api/personajes/publicos",
-                                "/api/personajes/{id}"
-                        ).permitAll()
-
-                        // Descarga de imágenes:
-                        // el servicio comprueba su visibilidad.
-                        .requestMatchers(
-                                HttpMethod.GET,
-                                "/api/personajes/{id}/imagen/miniatura",
-                                "/api/personajes/{id}/imagen/detalle"
-                        ).permitAll()
-
-                        // Registro y login.
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/auth/register",
                                 "/api/auth/login"
                         ).permitAll()
 
-                        // El resto requiere iniciar sesión,
-                        // incluida la subida de imágenes.
                         .anyRequest().authenticated()
                 )
                 .httpBasic(basic -> basic
