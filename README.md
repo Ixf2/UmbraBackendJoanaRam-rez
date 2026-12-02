@@ -13,27 +13,7 @@
   <img src="https://img.shields.io/badge/Maven-Build-C71A36?logo=apachemaven&logoColor=white" alt="Maven">
 </p>
 
-**Idioma / Language:** [Español](#español) · [English](#english) · [Evidencias / Evidence](#evidencias--evidence)
-
-## Evidencias / Evidence
-
-Las capturas del backend se incorporarán en `docs/images/backend/` cuando estén disponibles. / Backend screenshots will be added to `docs/images/backend/` when available.
-
-<!-- Descomentar después de añadir los archivos reales / Uncomment after adding the actual files:
-### MariaDB y Hibernate / MariaDB and Hibernate
-<p align="center">
-  <img src="docs/images/backend/modelo_datos.png" alt="Modelo de datos / Data model" width="420">
-  <img src="docs/images/backend/hibernate.png" alt="Persistencia Hibernate / Hibernate persistence" width="420">
-</p>
-
-### API REST y seguridad / REST API and security
-<p align="center">
-  <img src="docs/images/backend/crud.png" alt="Pruebas CRUD / CRUD tests" width="420">
-  <img src="docs/images/backend/seguridad_401.png" alt="Acceso anónimo rechazado / Anonymous access denied" width="420">
-  <img src="docs/images/backend/compartidos.png" alt="Relación muchos a muchos / Many-to-many relationship" width="420">
-  <img src="docs/images/backend/imagenes_bd.png" alt="Imágenes binarias / Binary images" width="420">
-</p>
--->
+**Idioma / Language:** [Español](#español) · [English](#english)
 
 ## Español
 
